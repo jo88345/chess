@@ -8,13 +8,18 @@ double Elo(double score){
 int main(){
 
 
-    int wins = 298;
-    int losses =291;
-    int draws = 411;
+    int wins = 199;
+    int losses = 278;
+    int draws = 23;
+
 
     int games = wins + draws + losses;
 
-    double score = (wins + 0.5*draws)/games;
+    std::cout << (wins+(draws*0.5))/games << '\n';
+
+    double score = (wins+(draws*0.5))/games;
+
+    score = std::round(score*1000.0)/1000.0;
 
     std::cout << games << '\n';
 
@@ -39,8 +44,8 @@ int main(){
 
 
 
-    std::cout << elo - upper << '\n';
-    std::cout << elo - lower << '\n';
+    std::cout << "upper bound:" << -(elo - upper) << '\n';
+    std::cout << "lower bound:" << -(elo - lower) << '\n';
     
     std::cout << ((elo - upper)-(elo - lower))/2 << '\n';
     return 0;
