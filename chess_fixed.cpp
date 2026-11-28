@@ -481,6 +481,10 @@ int main(){
     }
     board.hash = hashing(board);
 
+    uciLoop(board);
+    
+    /*
+
     while(board.legal_target_squares.size() != 0 && !breaker){
         std::cout << "A" << '\n';
         auto start = std::chrono::high_resolution_clock::now();
