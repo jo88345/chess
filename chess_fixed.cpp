@@ -3050,17 +3050,9 @@ double Tree(Board &board, int depth, int &positions, const int &constant_depth, 
                 if(board.previous_moves.size() != 0){
                     board.previous_moves.pop_back();
                 }
-                board.previous_move = index_to_square(starts[i]) + index_to_square(targets[i]) + 'b';
-                board.previous_moves.push_back(board.previous_move);
                 std::cout << board.previous_move << '\n';
-                board.previous_move = index_to_square(starts[i]) + index_to_square(targets[i]) + 'b';
-                board.previous_moves.push_back(board.previous_move);
                 std::cout << board.previous_move << '\n';
-                board.previous_move = index_to_square(starts[i]) + index_to_square(targets[i]) + 'r';
-                board.previous_moves.push_back(board.previous_move);
                 std::cout << board.previous_move << '\n';
-                board.previous_move = index_to_square(starts[i]) + index_to_square(targets[i]) + 'q';
-                board.previous_moves.push_back(board.previous_move);
                 std::cout << board.previous_move << '\n';
             }
             domove(board, starts[i], targets[i], 'b');
@@ -3069,7 +3061,10 @@ double Tree(Board &board, int depth, int &positions, const int &constant_depth, 
             if(board.breaker){
                 break;
             }
-            
+            if(depth == constant_depth){
+                board.previous_move = index_to_square(starts[i]) + index_to_square(targets[i]) + 'b';
+                board.previous_moves.push_back(board.previous_move);
+            }
             if(!board.turn){
                 if(depth == constant_depth){
                     board.tempmin.push_back(tempeval);
@@ -3090,6 +3085,10 @@ double Tree(Board &board, int depth, int &positions, const int &constant_depth, 
             undomove(board);
             if(board.breaker){
                 break;
+            }
+            if(depth == constant_depth){
+                board.previous_move = index_to_square(starts[i]) + index_to_square(targets[i]) + 'n';
+                board.previous_moves.push_back(board.previous_move);
             }
             
             if(!board.turn){
@@ -3113,7 +3112,10 @@ double Tree(Board &board, int depth, int &positions, const int &constant_depth, 
             if(board.breaker){
                 break;
             }
-            
+            if(depth == constant_depth){
+                board.previous_move = index_to_square(starts[i]) + index_to_square(targets[i]) + 'r';
+                board.previous_moves.push_back(board.previous_move);
+            }
             if(!board.turn){
                 if(depth == constant_depth){
                     board.tempmin.push_back(tempeval);
@@ -3132,7 +3134,10 @@ double Tree(Board &board, int depth, int &positions, const int &constant_depth, 
             domove(board, starts[i], targets[i], 'q');
             tempeval = Tree(board, depth - 1, positions, constant_depth, alpha, beta);
             undomove(board);
-            
+            if(depth == constant_depth){
+                board.previous_move = index_to_square(starts[i]) + index_to_square(targets[i]) + 'q';
+                board.previous_moves.push_back(board.previous_move);
+            }
             if(!board.turn){
                 if(depth == constant_depth){
                     board.tempmin.push_back(tempeval);
@@ -3928,7 +3933,7 @@ double evaluation(Board &board){
         }
         if(pawn.ispassed){
             // CHANGE 8 (speed): BEFORE: eval -= 0.5*((pawn.square / 8)*(pawn.square / 8)) * (1/(piececounter(board.board) + 1));  NOW: uses piece_count (counted once above)
-            eval -= 0.1*((pawn.square / 8)*(pawn.square / 8)+1) * (1.0/(piece_count + 1)); //fix: Reihe + 1
+            eval -= 0.1*(((pawn.square / 8)+1)*((pawn.square / 8)+1)) * (1.0/(piece_count + 1)); //fix: Reihe + 1
         }
         if(pawn.is_weak){
             eval += 0.2;
