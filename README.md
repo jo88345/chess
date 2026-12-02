@@ -6,4 +6,4 @@ Die neuste Version ist chess_fixed.cpp. Allerdings ist dies nicht die Version mi
 Falls sie die Engine testen wollen, können sie jedoch nicht einfach die Datei laufen lassen. 
 Um die Engine zu benutzen können sie einerseits die Engine in eine Umgebung einfügen, die
 UCI unterstützt. Andererseits sie können Sie auch den Code kopieren, den Funktionscall
-uciloop(board) zusammen mit dem darunterliegenden '/*' entfernen und den Code einfach so laufen lassen.
+uciLoop(board) zusammen mit dem darunterliegenden '/*' entfernen und den Code einfach so laufen lassen. Dabei können sie die Stellung in der Variabel FEN ändern und die Farbe des Bots im Gameloop anpassen, indem Sie board.turn und !board.turn auswechseln. Dabei muss allerdings beachtet werden, dass man die Umwandlungsbedingung auch umdreht. Dabei muss man einfach p/P mit P/p ersetzen und 8/1 mit 1/8.
